@@ -23,6 +23,17 @@ const defaultVideos: VideoItem[] = [
 export default function InsightsSection() {
   const [videos, setVideos] = useState<VideoItem[]>(defaultVideos);
   const [loading, setLoading] = useState(true);
+  const sliderRef = React.useRef<HTMLDivElement>(null);
+
+  const scrollSlider = (direction: 'left' | 'right') => {
+    if (sliderRef.current) {
+      const scrollAmount = window.innerWidth < 768 ? 320 : 450;
+      sliderRef.current.scrollBy({
+        left: direction === 'left' ? -scrollAmount : scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   useEffect(() => {
     async function loadVideos() {
@@ -89,16 +100,40 @@ export default function InsightsSection() {
             No video posts added yet. Use <a href="/admin" className="underline text-[var(--accent)]">Admin Portal</a> to add LinkedIn videos.
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-start justify-items-center">
-            {videos.map((video) => {
-              const src = formatEmbedUrl(video.embedUrl);
+          <div className="relative group">
+            {/* Navigation Buttons (Desktop) */}
+            <button 
+              onClick={() => scrollSlider('left')}
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 z-10 w-12 h-12 flex items-center justify-center rounded-full glass border opacity-0 group-hover:opacity-100 transition-opacity hidden md:flex"
+              style={{ borderColor: 'var(--line)' }}
+              aria-label="Previous video"
+            >
+              <i className="fas fa-chevron-left text-sm" style={{ color: 'var(--fg)' }}></i>
+            </button>
+            <button 
+              onClick={() => scrollSlider('right')}
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 z-10 w-12 h-12 flex items-center justify-center rounded-full glass border opacity-0 group-hover:opacity-100 transition-opacity hidden md:flex"
+              style={{ borderColor: 'var(--line)' }}
+              aria-label="Next video"
+            >
+              <i className="fas fa-chevron-right text-sm" style={{ color: 'var(--fg)' }}></i>
+            </button>
 
-              return (
-                <div
-                  key={video.id}
-                  className="reveal glass rounded-2xl p-4 overflow-hidden border flex flex-col items-center w-full max-w-[540px]"
-                  style={{ borderColor: 'var(--line)' }}
-                >
+            {/* Slider Container */}
+            <div 
+              ref={sliderRef}
+              className="flex gap-6 md:gap-8 overflow-x-auto snap-x snap-mandatory pb-8 pt-4 hide-scrollbar"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
+              {videos.map((video) => {
+                const src = formatEmbedUrl(video.embedUrl);
+
+                return (
+                  <div
+                    key={video.id}
+                    className="reveal glass rounded-2xl p-4 overflow-hidden border flex flex-col items-center flex-none w-[85vw] sm:w-[400px] md:w-[450px] snap-center shrink-0"
+                    style={{ borderColor: 'var(--line)' }}
+                  >
                   <div className="w-full mb-3 px-2 flex items-center justify-between">
                     <span
                       className="text-[10px] uppercase tracking-widest font-semibold px-2.5 py-1 rounded-full"
@@ -131,6 +166,7 @@ export default function InsightsSection() {
                 </div>
               );
             })}
+            </div>
           </div>
         )}
 

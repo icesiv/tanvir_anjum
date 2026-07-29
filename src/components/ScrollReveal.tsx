@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 
 export default function ScrollReveal() {
   useEffect(() => {
-    const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -16,10 +15,28 @@ export default function ScrollReveal() {
       { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
     );
 
-    reveals.forEach((el) => observer.observe(el));
+    const observeElements = () => {
+      const reveals = document.querySelectorAll('.reveal:not(.is-observed)');
+      reveals.forEach((el) => {
+        observer.observe(el);
+        el.classList.add('is-observed');
+      });
+    };
+
+    observeElements();
+
+    const mutationObserver = new MutationObserver(() => {
+      observeElements();
+    });
+
+    mutationObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
 
     return () => {
-      reveals.forEach((el) => observer.unobserve(el));
+      observer.disconnect();
+      mutationObserver.disconnect();
     };
   }, []);
 
