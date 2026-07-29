@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanvir Anjum — Leadership, Growth & Strategic Insight</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@200;300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0c0b09;
+            --bg-2: #14110d;
+            --bg-3: #1a1611;
+            --cream: #ede4d3;
+            --fg: #e8dfca;
+            --fg-dim: #a89f8a;
+            --muted: #6f6855;
+            --accent: #d4912f;
+            --accent-light: #e8a945;
+            --accent-deep: #a86a1e;
+            --accent-soft: rgba(212, 145, 47, 0.12);
+            --line: rgba(232, 223, 202, 0.10);
+            --line-strong: rgba(232, 223, 202, 0.22);
+        }
+
+        * {
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .font-serif {
+            font-family: 'Fraunces', serif;
+            font-feature-settings: "ss01";
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-deep);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        /* Grain texture overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.5'/></svg>");
+            opacity: 0.07;
+            mix-blend-mode: overlay;
+        }
+
+        /* Hero background mesh */
+        .hero-mesh {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-mesh::before,
+        .hero-mesh::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.45;
+            animation: meshFloat 22s ease-in-out infinite;
+        }
+
+        .hero-mesh::before {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            top: -200px;
+            right: -100px;
+        }
+
+        .hero-mesh::after {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-deep) 0%, transparent 70%);
+            bottom: -150px;
+            left: -100px;
+            animation-delay: -11s;
+        }
+
+        @keyframes meshFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(60px, -40px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-40px, 60px) scale(0.95);
+            }
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Marquee */
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .marquee-track {
+            animation: marquee 40s linear infinite;
+        }
+
+        /* Pillar card */
+        .pillar-card {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 100%);
+            border: 1px solid var(--line);
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            background: linear-gradient(180deg, var(--accent-soft) 0%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        .pillar-card:hover .pillar-num {
+            color: var(--accent);
+        }
+
+        .pillar-card:hover .pillar-arrow {
+            transform: translate(4px, -4px);
+            color: var(--accent);
+        }
+
+        /* Article card */
+        .article-card {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .article-card:hover .article-title {
+            color: var(--accent);
+        }
+
+        .article-card:hover .article-line {
+            width: 100%;
+        }
+
+        /* Stat number */
+        .stat-num {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px -10px rgba(212, 145, 47, 0.5);
+        }
+
+        .btn-ghost {
+            border: 1px solid var(--line-strong);
+            color: var(--fg);
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Nav */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            color: var(--fg);
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero text fade-up */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* Section tag */
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .section-tag::before {
+            content: "";
+            width: 2.5rem;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        /* Vertical text */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            letter-spacing: 0.3em;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* Pull quote */
+        .pull-quote {
+            font-family: 'Fraunces', serif;
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        /* Glass */
+        .glass {
+            background: rgba(232, 223, 202, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--line);
+            transition: all 0.4s ease;
+        }
+
+        .glass:hover {
+            background: rgba(232, 223, 202, 0.05);
+            border-color: var(--line-strong);
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+        }
+
+        /* Resume doc */
+        .resume-doc {
+            background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
+            border: 1px solid var(--line);
+            box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Role highlight card */
+        .role-card {
+            transition: all 0.4s ease;
+        }
+
+        .role-card:hover {
+            transform: translateX(4px);
+        }
+
+        /* Smooth scroll for anchor */
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        /* Decoration */
+        .corner-deco {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--accent);
+            opacity: 0.6;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md"
+        style="background: rgba(12, 11, 9, 0.75); border-bottom: 1px solid var(--line);">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-3 group">
+                <div class="hidden sm:block">
+                    <div class="font-serif text-base font-medium leading-none">Tanvir Anjum</div>
+                    <div class="text-[10px] uppercase tracking-widest mt-1" style="color: var(--muted);">Senior
+                        Executive Director</div>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm">
+                <a href="#philosophy" class="nav-link">Philosophy</a>
+                <a href="#pillars" class="nav-link">Pillars</a>
+                <a href="#insights" class="nav-link">Insights</a>
+                <a href="#resume" class="nav-link">Resume</a>
+                <a href="#contact" class="btn-primary px-5 py-2.5 rounded-full text-sm">Get in Touch</a>
+            </div>
+            <button id="menuBtn" class="md:hidden text-2xl" style="color: var(--fg);" aria-label="Open menu"><i
+                    class="fas fa-bars"></i></button>
+        </div>
+        <div id="mobileMenu" class="md:hidden hidden border-t"
+            style="border-color: var(--line); background: var(--bg);">
+            <div class="px-6 py-4 flex flex-col gap-4 text-sm">
+                <a href="#philosophy" class="nav-link">Philosophy</a>
+                <a href="#pillars" class="nav-link">Pillars</a>
+                <a href="#insights" class="nav-link">Insights</a>
+                <a href="#resume" class="nav-link">Resume</a>
+                <a href="#contact" class="btn-primary px-5 py-2.5 rounded-full text-sm text-center">Get in Touch</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="top" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
+        <div class="hero-mesh"></div>
+        <div class="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2">
+            <div class="vertical-text">Est. 2011 — Dhaka · Singapore · UK</div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-8">
+                    <div class="fade-up" style="animation-delay: 0.1s;">
+                        <div class="section-tag mb-8">
+                            <span>Leadership · Strategy · Growth</span>
+                        </div>
+                    </div>
+                    <h1 class="font-serif font-light leading-[0.92] tracking-tight fade-up"
+                        style="animation-delay: 0.3s; font-size: clamp(3rem, 9vw, 8rem);">
+                        Tanvir<br>
+                        <span class="italic" style="color: var(--accent);">Anjum</span>
+                    </h1>
+                    <p class="mt-8 max-w-2xl text-lg lg:text-xl fade-up"
+                        style="animation-delay: 0.5s; color: var(--fg-dim);">
+                        Sharing practical insights on <span style="color: var(--fg);">leadership</span>,
+                        <span style="color: var(--fg);">personal growth</span>,
+                        <span style="color: var(--fg);">business</span>,
+                        <span style="color: var(--fg);">productivity</span>, and
+                        <span style="color: var(--fg);">lifelong learning</span> — to inspire better thinking and
+                        meaningful success.
+                    </p>
+                    <div class="mt-12 flex flex-wrap items-center gap-4 fade-up" style="animation-delay: 0.7s;">
+                        <a href="#insights"
+                            class="btn-primary px-7 py-3.5 rounded-full text-sm inline-flex items-center gap-2">
+                            Read Insights <i class="fas fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#resume"
+                            class="btn-ghost px-7 py-3.5 rounded-full text-sm inline-flex items-center gap-2">
+                            View Resume <i class="fas fa-file-lines text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-4 fade-up" style="animation-delay: 0.9s;">
+                    <div class="glass rounded-2xl p-7 relative">
+                        <div class="corner-deco" style="top:-1px; left:-1px; border-right:none; border-bottom:none;">
+                        </div>
+                        <div class="corner-deco" style="bottom:-1px; right:-1px; border-left:none; border-top:none;">
+                        </div>
+                        <div class="text-xs uppercase tracking-widest mb-4" style="color: var(--muted);">Currently</div>
+                        <div class="font-serif text-2xl leading-tight mb-2">Senior Executive Director</div>
+                        <div class="text-sm" style="color: var(--fg-dim);">Walton Hi-Tech Industries PLC.</div>
+                        <div class="divider my-6"></div>
+                        <div class="grid grid-cols-2 gap-y-5 gap-x-4">
+                            <div>
+                                <div class="stat-num font-serif text-3xl" style="color: var(--accent);">13+</div>
+                                <div class="text-[10px] uppercase tracking-wider mt-1" style="color: var(--muted);">
+                                    Years Experience</div>
+                            </div>
+                            <div>
+                                <div class="stat-num font-serif text-3xl" style="color: var(--accent);">6×</div>
+                                <div class="text-[10px] uppercase tracking-wider mt-1" style="color: var(--muted);">
+                                    Revenue Scale</div>
+                            </div>
+                            <div>
+                                <div class="stat-num font-serif text-3xl" style="color: var(--accent);">150+</div>
+                                <div class="text-[10px] uppercase tracking-wider mt-1" style="color: var(--muted);">
+                                    Projects Led</div>
+                            </div>
+                            <div>
+                                <div class="stat-num font-serif text-3xl" style="color: var(--accent);">4</div>
+                                <div class="text-[10px] uppercase tracking-wider mt-1" style="color: var(--muted);">
+                                    Countries Worked</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[10px] uppercase tracking-widest"
+            style="color: var(--muted);">
+            <span>Scroll</span>
+            <div class="w-px h-12 animate-pulse"
+                style="background: linear-gradient(180deg, var(--accent), transparent);"></div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="py-7 border-y overflow-hidden" style="border-color: var(--line);">
+        <div class="flex marquee-track whitespace-nowrap">
+            <div class="flex items-center gap-12 px-6 font-serif text-2xl italic" style="color: var(--fg-dim);">
+                <span>Strategic Leadership</span><span style="color: var(--accent);">✦</span>
+                <span>Operational Excellence</span><span style="color: var(--accent);">✦</span>
+                <span>Corporate Governance</span><span style="color: var(--accent);">✦</span>
+                <span>Sustainable Growth</span><span style="color: var(--accent);">✦</span>
+                <span>Cross-Cultural Teams</span><span style="color: var(--accent);">✦</span>
+                <span>Project Execution</span><span style="color: var(--accent);">✦</span>
+                <span>Lifelong Learning</span><span style="color: var(--accent);">✦</span>
+            </div>
+            <div class="flex items-center gap-12 px-6 font-serif text-2xl italic" style="color: var(--fg-dim);">
+                <span>Strategic Leadership</span><span style="color: var(--accent);">✦</span>
+                <span>Operational Excellence</span><span style="color: var(--accent);">✦</span>
+                <span>Corporate Governance</span><span style="color: var(--accent);">✦</span>
+                <span>Sustainable Growth</span><span style="color: var(--accent);">✦</span>
+                <span>Cross-Cultural Teams</span><span style="color: var(--accent);">✦</span>
+                <span>Project Execution</span><span style="color: var(--accent);">✦</span>
+                <span>Lifelong Learning</span><span style="color: var(--accent);">✦</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <section id="philosophy" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="grid lg:grid-cols-12 gap-16">
+                <div class="lg:col-span-4">
+                    <div class="reveal lg:sticky lg:top-32">
+                        <div class="section-tag mb-6">
+                            <span>01 — Philosophy</span>
+                        </div>
+                        <h2 class="font-serif text-5xl lg:text-6xl font-light leading-[1.05] mb-6">
+                            Better thinking,<br><em style="color: var(--accent);">meaningful</em> success.
+                        </h2>
+                        <p class="text-base" style="color: var(--fg-dim);">
+                            Over a decade navigating boardrooms, dry docks, and breakthroughs — distilled into
+                            principles anyone can use.
+                        </p>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 lg:col-start-6 space-y-12">
+                    <div class="reveal">
+                        <div class="pull-quote text-3xl lg:text-4xl mb-2">
+                            "Leadership is not a title you hold — it is the clarity you bring when others are uncertain,
+                            and the discipline to act when it is uncomfortable."
+                        </div>
+                        <div class="text-xs uppercase tracking-widest mt-6" style="color: var(--muted);">— Tanvir Anjum
+                        </div>
+                    </div>
+                    <div class="reveal">
+                        <p class="text-lg leading-relaxed" style="color: var(--fg-dim);">
+                            I have spent the last thirteen years moving between Singapore, the United Kingdom, and
+                            Bangladesh — building safety systems on shipyards, leading complex retrofit projects for the
+                            maritime industry, and eventually driving corporate strategy at one of Bangladesh's largest
+                            manufacturing enterprises. The thread through all of it is a simple belief: <span
+                                style="color: var(--fg);">most problems are thinking problems before they are execution
+                                problems.</span>
+                        </p>
+                        <p class="text-lg leading-relaxed mt-6" style="color: var(--fg-dim);">
+                            This space is where I share what I am learning — not as a finished expert, but as a
+                            practitioner still in the arena. Expect essays on strategic leadership, frameworks for
+                            personal growth, field notes from scaling businesses, and the occasional honest reflection
+                            on what did not work.
+                        </p>
+                    </div>
+                    <div class="reveal grid sm:grid-cols-2 gap-4 pt-6">
+                        <div class="glass rounded-xl p-5">
+                            <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--muted);">
+                                Approach</div>
+                            <div class="font-serif text-xl">Situational leadership</div>
+                        </div>
+                        <div class="glass rounded-xl p-5">
+                            <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--muted);">
+                                Foundation</div>
+                            <div class="font-serif text-xl">Engineering discipline</div>
+                        </div>
+                        <div class="glass rounded-xl p-5">
+                            <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--muted);">
+                                Orientation</div>
+                            <div class="font-serif text-xl">Long-term compounding</div>
+                        </div>
+                        <div class="glass rounded-xl p-5">
+                            <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--muted);">Method
+                            </div>
+                            <div class="font-serif text-xl">Systems over hustle</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PILLARS -->
+    <section id="pillars" class="py-32 relative" style="background: var(--bg-2);">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="reveal max-w-3xl mb-20">
+                <div class="section-tag mb-6">
+                    <span>02 — Five Pillars</span>
+                </div>
+                <h2 class="font-serif text-5xl lg:text-6xl font-light leading-[1.05]">
+                    The territories I keep <em style="color: var(--accent);">returning to.</em>
+                </h2>
+                <p class="mt-6 text-lg" style="color: var(--fg-dim);">
+                    Not topics to master once, but disciplines to revisit — because the questions get harder the further
+                    you go.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <article
+                    class="pillar-card reveal rounded-2xl p-8 lg:col-span-2 lg:row-span-2 flex flex-col justify-between min-h-[400px]">
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <span class="pillar-num font-serif text-5xl font-light transition-colors duration-500"
+                                style="color: var(--fg-dim);">01</span>
+                            <i class="pillar-arrow fas fa-arrow-up-right text-lg transition-all duration-500"
+                                style="color: var(--fg-dim);"></i>
+                        </div>
+                        <h3 class="font-serif text-4xl lg:text-5xl font-light mb-5">Leadership</h3>
+                        <p class="text-base lg:text-lg leading-relaxed" style="color: var(--fg-dim);">
+                            Influence is built before it is exercised. I write about situational leadership — reading
+                            the room, calibrating authority, building trust through repeated small acts, and making
+                            decisions when information is incomplete. Real leadership is mostly invisible until it
+                            isn't.
+                        </p>
+                    </div>
+                    <div class="mt-8 flex flex-wrap gap-2 text-xs">
+                        <span class="px-3 py-1 rounded-full"
+                            style="background: var(--accent-soft); color: var(--accent);">Situational awareness</span>
+                        <span class="px-3 py-1 rounded-full"
+                            style="background: var(--accent-soft); color: var(--accent);">Trust architecture</span>
+                        <span class="px-3 py-1 rounded-full"
+                            style="background: var(--accent-soft); color: var(--accent);">Decision frameworks</span>
+                        <span class="px-3 py-1 rounded-full"
+                            style="background: var(--accent-soft); color: var(--accent);">Stakeholder alignment</span>
+                    </div>
+                </article>
+
+                <article class="pillar-card reveal rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <span class="pillar-num font-serif text-4xl font-light transition-colors duration-500"
+                                style="color: var(--fg-dim);">02</span>
+                            <i class="pillar-arrow fas fa-arrow-up-right text-base transition-all duration-500"
+                                style="color: var(--fg-dim);"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-light mb-3">Personal Growth</h3>
+                        <p class="text-sm" style="color: var(--fg-dim);">
+                            Growth is not a curve — it is a series of thresholds. Recognising them, crossing them, and
+                            not pretending you haven't.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="pillar-card reveal rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <span class="pillar-num font-serif text-4xl font-light transition-colors duration-500"
+                                style="color: var(--fg-dim);">03</span>
+                            <i class="pillar-arrow fas fa-arrow-up-right text-base transition-all duration-500"
+                                style="color: var(--fg-dim);"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-light mb-3">Business</h3>
+                        <p class="text-sm" style="color: var(--fg-dim);">
+                            Strategy is what you choose not to do. Execution is everything you do anyway, brilliantly.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="pillar-card reveal rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <span class="pillar-num font-serif text-4xl font-light transition-colors duration-500"
+                                style="color: var(--fg-dim);">04</span>
+                            <i class="pillar-arrow fas fa-arrow-up-right text-base transition-all duration-500"
+                                style="color: var(--fg-dim);"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-light mb-3">Productivity</h3>
+                        <p class="text-sm" style="color: var(--fg-dim);">
+                            Systems beat willpower. The goal is fewer, better decisions — protected by deliberate
+                            constraint.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="pillar-card reveal rounded-2xl p-8 lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <span class="pillar-num font-serif text-4xl font-light transition-colors duration-500"
+                                style="color: var(--fg-dim);">05</span>
+                            <i class="pillar-arrow fas fa-arrow-up-right text-base transition-all duration-500"
+                                style="color: var(--fg-dim);"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl lg:text-3xl font-light mb-3">Lifelong Learning</h3>
+                        <p class="text-sm lg:text-base" style="color: var(--fg-dim);">
+                            Curiosity is the only skill that compounds without depreciation. From mechanical engineering
+                            to MBA, from shipyard safety to corporate strategy — the discipline of staying a beginner is
+                            what keeps a career alive. Protect it like an asset, because it is one.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSIGHTS / ARTICLES -->
+    <section id="insights" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
+                <div class="reveal max-w-2xl">
+                    <div class="section-tag mb-6">
+                        <span>03 — Field Notes</span>
+                    </div>
+                    <h2 class="font-serif text-5xl lg:text-6xl font-light leading-[1.05]">
+                        Essays from the <em style="color: var(--accent);">arena.</em>
+                    </h2>
+                </div>
+                <div class="reveal text-sm" style="color: var(--fg-dim); max-width: 320px;">
+                    Occasional writing — when something I've learned refuses to stay quiet. No schedules, no funnels.
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <article class="article-card reveal lg:col-span-7 group cursor-pointer">
+                    <div class="aspect-[4/3] rounded-2xl overflow-hidden mb-6 relative">
+                        <img src="https://picsum.photos/seed/leadership-trust/800/600.jpg" alt=""
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            style="filter: grayscale(40%) sepia(20%) brightness(0.85);">
+                        <div class="absolute inset-0"
+                            style="background: linear-gradient(180deg, transparent 40%, rgba(12, 11, 9, 0.9) 100%);">
+                        </div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--accent);">
+                                Leadership · 8 min read</div>
+                        </div>
+                    </div>
+                    <h3
+                        class="article-title font-serif text-3xl lg:text-4xl font-light leading-tight mb-3 transition-colors duration-500">
+                        The Architecture of Trust: Why Real Authority Is Built Before It Is Exercised
+                    </h3>
+                    <div class="article-line h-px w-12 mb-4 transition-all duration-500"
+                        style="background: var(--accent);"></div>
+                    <p class="text-base" style="color: var(--fg-dim);">
+                        Most leaders discover trust the way most people discover gravity — by falling. There is a better
+                        way to think about it: as something you architect, deliberately, long before you need to spend
+                        it.
+                    </p>
+                </article>
+
+                <div class="lg:col-span-5 space-y-8">
+                    <article class="article-card reveal group cursor-pointer pb-8 border-b"
+                        style="border-color: var(--line);">
+                        <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--accent);">Business ·
+                            6 min read</div>
+                        <h3
+                            class="article-title font-serif text-2xl font-light leading-tight mb-2 transition-colors duration-500">
+                            From 100 to 600 Crore: What Scaling a Business Actually Demands
+                        </h3>
+                        <div class="article-line h-px w-12 mb-3 transition-all duration-500"
+                            style="background: var(--accent);"></div>
+                        <p class="text-sm" style="color: var(--fg-dim);">
+                            Revenue growth is a symptom. The real work happens in the org chart, the decision rights,
+                            and the meetings you choose to cancel.
+                        </p>
+                    </article>
+
+                    <article class="article-card reveal group cursor-pointer pb-8 border-b"
+                        style="border-color: var(--line);">
+                        <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--accent);">
+                            Productivity · 5 min read</div>
+                        <h3
+                            class="article-title font-serif text-2xl font-light leading-tight mb-2 transition-colors duration-500">
+                            The Productivity Paradox: Doing Less, Achieving More
+                        </h3>
+                        <div class="article-line h-px w-12 mb-3 transition-all duration-500"
+                            style="background: var(--accent);"></div>
+                        <p class="text-sm" style="color: var(--fg-dim);">
+                            Busyness is the enemy of impact. A defense of constraints, single-tasking, and the
+                            unfashionable art of saying no.
+                        </p>
+                    </article>
+
+                    <article class="article-card reveal group cursor-pointer">
+                        <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--accent);">Personal
+                            Growth · 7 min read</div>
+                        <h3
+                            class="article-title font-serif text-2xl font-light leading-tight mb-2 transition-colors duration-500">
+                            Compounding Curiosity: A Framework for Lifelong Learning
+                        </h3>
+                        <div class="article-line h-px w-12 mb-3 transition-all duration-500"
+                            style="background: var(--accent);"></div>
+                        <p class="text-sm" style="color: var(--fg-dim);">
+                            The skill that doesn't depreciate is the one most people stop training at 25. A practical
+                            system for staying intellectually alive.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="reveal mt-16 text-center">
+                <a href="#" class="btn-ghost px-7 py-3.5 rounded-full text-sm inline-flex items-center gap-2">
+                    All Essays <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume" class="py-32 relative" style="background: var(--bg-2);">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="reveal max-w-3xl mb-16">
+                <div class="section-tag mb-6">
+                    <span>04 — Curriculum Vitae</span>
+                </div>
+                <h2 class="font-serif text-5xl lg:text-6xl font-light leading-[1.05]">
+                    A stylized <em style="color: var(--accent);">résumé</em>, in full.
+                </h2>
+                <p class="mt-6 text-lg" style="color: var(--fg-dim);">
+                    Thirteen years across maritime engineering, EHS leadership, and corporate strategy — distilled into
+                    the roles, results, and credentials that matter.
+                </p>
+            </div>
+
+            <div class="resume-doc rounded-3xl overflow-hidden">
+
+                <!-- Document header -->
+                <div class="p-8 lg:p-14 border-b" style="border-color: var(--line);">
+                    <div class="grid lg:grid-cols-12 gap-10">
+                        <div class="lg:col-span-7">
+                            <div class="text-[10px] uppercase tracking-widest mb-4" style="color: var(--accent);">
+                                Curriculum Vitae</div>
+                            <h3 class="font-serif text-5xl lg:text-7xl font-light leading-none mb-4">Tanvir Anjum</h3>
+                            <div class="font-serif text-xl italic mb-6" style="color: var(--fg-dim);">Senior Executive
+                                Director · Walton Hi-Tech Industries PLC.</div>
+                            <p class="text-base max-w-2xl leading-relaxed" style="color: var(--fg-dim);">
+                                Strategic leader with 13+ years across maritime engineering, EHS management, and
+                                corporate strategy. Proven record of scaling enterprise revenue from BDT 100 Cr to 600
+                                Cr, building sustainability frameworks under UN SDGs, and leading 150+ complex projects
+                                across multiple geographies.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-5 lg:border-l lg:pl-10" style="border-color: var(--line);">
+                            <div class="grid grid-cols-1 gap-4 text-sm">
+                                <div class="flex items-start gap-3">
+                                    <i class="fas fa-location-dot mt-1 w-4" style="color: var(--accent);"></i>
+                                    <div>
+                                        <div class="text-[10px] uppercase tracking-wider" style="color: var(--muted);">
+                                            Location</div>
+                                        <div>Bashundhara R/A, Dhaka, Bangladesh</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i class="fas fa-phone mt-1 w-4" style="color: var(--accent);"></i>
+                                    <div>
+                                        <div class="text-[10px] uppercase tracking-wider" style="color: var(--muted);">
+                                            Mobile</div>
+                                        <div>+880 1316 449437</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i class="fas fa-envelope mt-1 w-4" style="color: var(--accent);"></i>
+                                    <div>
+                                        <div class="text-[10px] uppercase tracking-wider" style="color: var(--muted);">
+                                            Email</div>
+                                        <div>tanviranjum071423@yahoo.com</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i class="fas fa-cake-candles mt-1 w-4" style="color: var(--accent);"></i>
+                                    <div>
+                                        <div class="text-[10px] uppercase tracking-wider" style="color: var(--muted);">
+                                            Date of Birth</div>
+                                        <div>March 09, 1990</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-10 pt-10 border-t"
+                        style="border-color: var(--line);">
+                        <div>
+                            <div class="stat-num font-serif text-4xl lg:text-5xl" style="color: var(--accent);"
+                                data-count="13" data-suffix="+">0</div>
+                            <div class="text-[10px] uppercase tracking-wider mt-2" style="color: var(--muted);">Years of
+                                Experience</div>
+                        </div>
+                        <div>
+                            <div class="stat-num font-serif text-4xl lg:text-5xl" style="color: var(--accent);"
+                                data-count="600" data-suffix="+">0</div>
+                            <div class="text-[10px] uppercase tracking-wider mt-2" style="color: var(--muted);">Cr BDT
+                                Revenue Scaled</div>
+                        </div>
+                        <div>
+                            <div class="stat-num font-serif text-4xl lg:text-5xl" style="color: var(--accent);"
+                                data-count="150" data-suffix="+">0</div>
+                            <div class="text-[10px] uppercase tracking-wider mt-2" style="color: var(--muted);">Projects
+                                Delivered</div>
+                        </div>
+                        <div>
+                            <div class="stat-num font-serif text-4xl lg:text-5xl" style="color: var(--accent);"
+                                data-count="4" data-suffix="">0</div>
+                            <div class="text-[10px] uppercase tracking-wider mt-2" style="color: var(--muted);">
+                                Countries Worked In</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="p-8 lg:p-14 border-b" style="border-color: var(--line);">
+                    <div class="flex items-center gap-4 mb-12">
+                        <span class="font-serif text-3xl italic" style="color: var(--accent);">I.</span>
+                        <h3 class="font-serif text-3xl lg:text-4xl font-light">Professional Experience</h3>
+                    </div>
+
+                    <!-- Walton -->
+                    <div class="mb-16">
+                        <div class="grid lg:grid-cols-12 gap-8 mb-8">
+                            <div class="lg:col-span-4">
+                                <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--accent);">
+                                    October 2020 — Present</div>
+                                <h4 class="font-serif text-2xl font-medium">Walton Hi-Tech Industries PLC.</h4>
+                                <div class="text-sm mt-1" style="color: var(--fg-dim);">Dhaka, Bangladesh</div>
+                            </div>
+                            <div class="lg:col-span-8">
+                                <div class="font-serif text-3xl font-light mb-3">Senior Executive Director</div>
+                                <p class="text-sm mb-8" style="color: var(--fg-dim);">
+                                    Serving as the strategic bridge between the Managing Director and operating units —
+                                    driving enterprise planning, performance management, and revenue growth across one
+                                    of Bangladesh's largest manufacturing conglomerates.
+                                </p>
+
+                                <div class="role-card mb-5 p-6 rounded-xl"
+                                    style="background: rgba(212, 145, 47, 0.05); border-left: 2px solid var(--accent);">
+                                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                                        <div class="font-serif text-lg font-medium">Business Coordinator — Honorable
+                                            Managing Director</div>
+                                        <div class="text-[10px] uppercase tracking-wider" style="color: var(--muted);">
+                                            Oct 2023 — Present</div>
+                                    </div>
+                                    <ul class="space-y-2 text-sm" style="color: var(--fg-dim);">
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Serve as
+                                            strategic liaison between MD and business units, aligning corporate
+                                            objectives with execution plans.</li>
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Drive
+                                            enterprise-wide business planning, performance management, and strategic
+                                            initiatives for sustainable growth.</li>
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Lead
+                                            formulation and monitoring of annual, quarterly, monthly KPIs and
+                                            performance frameworks.</li>
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Oversee
+                                            sales, collection, and market expansion strategies with timely corrective
+                                            actions.</li>
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Coordinate
+                                            cross-functional initiatives across sales, finance, operations, and
+                                            marketing for seamless execution.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="role-card mb-5 p-6 rounded-xl"
+                                    style="background: rgba(232, 223, 202, 0.02); border-left: 2px solid var(--line-strong);">
+                                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                                        <div class="font-serif text-lg font-medium">Business Coordinator — Director,
+                                            Corporate Sales & Development</div>
+                                        <div class="text-[10px] uppercase tracking-wider" style="color: var(--muted);">
+                                            Dec 2021 — Sep 2023</div>
+                                    </div>
+                                    <ul class="space-y-2 text-sm" style="color: var(--fg-dim);">
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Partnered in
+                                            executing growth strategies that scaled business from <span
+                                                style="color: var(--fg);">BDT 100 Crore to over BDT 600 Crore.</span>
+                                        </li>
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Led annual,
+                                            quarterly, and monthly sales target setting, market penetration, and new
+                                            industry development.</li>
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Established
+                                            relationships with key corporate clients, government organisations, and
+                                            strategic partners.</li>
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Directed
+                                            integrated marketing and business development initiatives within approved
+                                            budgets.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="role-card p-6 rounded-xl"
+                                    style="background: rgba(232, 223, 202, 0.02); border-left: 2px solid var(--line-strong);">
+                                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                                        <div class="font-serif text-lg font-medium">Management Committee Secretary</div>
+                                        <div class="text-[10px] uppercase tracking-wider" style="color: var(--muted);">
+                                            Oct 2020 — Dec 2021</div>
+                                    </div>
+                                    <ul class="space-y-2 text-sm" style="color: var(--fg-dim);">
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Created
+                                            Walton's sustainability initiative "<span style="color: var(--fg);">Better
+                                                Bangladesh Tomorrow</span>" under UN SDGs, serving as Project Director.
+                                        </li>
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Established
+                                            the Environmental Health & Safety (EHS) Department across corporate and
+                                            manufacturing operations.</li>
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Designed and
+                                            executed Walton Quality Maestros (WQM) program for quality control talent
+                                            development.</li>
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Initiated
+                                            the Management Trainee Officer (MTO) Program to build a sustainable
+                                            leadership pipeline.</li>
+                                        <li class="flex gap-2"><span style="color: var(--accent);">—</span> Played key
+                                            role in designing the CEO Excellence Award Program, fostering performance
+                                            and recognition culture.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider mb-16"></div>
+
+                    <!-- Sembcorp UK -->
+                    <div class="mb-16">
+                        <div class="grid lg:grid-cols-12 gap-8">
+                            <div class="lg:col-span-4">
+                                <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--accent);">
+                                    May 2018 — September 2020</div>
+                                <h4 class="font-serif text-2xl font-medium">Sembcorp Marine</h4>
+                                <div class="text-sm mt-1" style="color: var(--fg-dim);">United Kingdom</div>
+                            </div>
+                            <div class="lg:col-span-8">
+                                <div class="font-serif text-3xl font-light mb-3">Senior Project Manager & Team Lead
+                                    (HSE)</div>
+                                <p class="text-sm mb-5" style="color: var(--fg-dim);">
+                                    Coordinated and controlled dry dock activities and repairs for 150+ projects. Led
+                                    daily VSCC meetings, managed cost estimation, and implemented IMO/MARPOL/SOLAS/IACS
+                                    retrofit systems including BWTS, EGCS, ALS, and stern tube air retrofit systems.
+                                </p>
+                                <div class="flex flex-wrap gap-2 text-xs mb-5">
+                                    <span class="px-3 py-1 rounded-full"
+                                        style="background: var(--accent-soft); color: var(--accent);">Dry Dock
+                                        Operations</span>
+                                    <span class="px-3 py-1 rounded-full"
+                                        style="background: var(--accent-soft); color: var(--accent);">Retrofit
+                                        Systems</span>
+                                    <span class="px-3 py-1 rounded-full"
+                                        style="background: var(--accent-soft); color: var(--accent);">Class
+                                        Surveys</span>
+                                    <span class="px-3 py-1 rounded-full"
+                                        style="background: var(--accent-soft); color: var(--accent);">Cost
+                                        Control</span>
+                                </div>
+                                <div class="p-5 rounded-lg"
+                                    style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                                    <div class="text-[10px] uppercase tracking-widest mb-2"
+                                        style="color: var(--muted);">Selected Projects</div>
+                                    <div class="text-sm leading-relaxed" style="color: var(--fg-dim);">SK Proactive ·
+                                        LNG River Niger · Methane Mickey Harper · West Rigel · Gaz Venezia · Seamac
+                                        Princess · Cap Arnauti · MSC Patricia · Sea Hero · JS Green Sun · Ikan Siakap ·
+                                        APL Florida · Monte Olivia — spanning offshore support vessels, LNG/LPG tankers,
+                                        oil rigs, bulk carriers, container ships, cruise ships, and DSV conversions.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider mb-16"></div>
+
+                    <!-- Earlier roles grid -->
+                    <div class="grid lg:grid-cols-2 gap-5">
+                        <div class="p-6 rounded-xl"
+                            style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                            <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--accent);">Oct
+                                2017 — May 2018</div>
+                            <h4 class="font-serif text-xl font-medium">NAVANA LPG</h4>
+                            <div class="text-sm mb-2" style="color: var(--fg-dim);">Bangladesh</div>
+                            <div class="font-serif text-lg mb-3">Corporate EHS Manager</div>
+                            <ul class="space-y-1.5 text-xs" style="color: var(--fg-dim);">
+                                <li class="flex gap-2"><span style="color: var(--accent);">—</span> Total EHS management
+                                    for the LPG business.</li>
+                                <li class="flex gap-2"><span style="color: var(--accent);">—</span> Developed EHS
+                                    Management Plan, Policy, Safe Work Procedure & Risk Assessment policy.</li>
+                                <li class="flex gap-2"><span style="color: var(--accent);">—</span> Conducted internal
+                                    audit for ISO certification.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl"
+                            style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                            <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--accent);">May
+                                2016 — September 2017</div>
+                            <h4 class="font-serif text-xl font-medium">Sembcorp Marine</h4>
+                            <div class="text-sm mb-2" style="color: var(--fg-dim);">Singapore</div>
+                            <div class="font-serif text-lg mb-3">Project Manager (HSE)</div>
+                            <ul class="space-y-1.5 text-xs" style="color: var(--fg-dim);">
+                                <li class="flex gap-2"><span style="color: var(--accent);">—</span> Developed first-ever
+                                    HSE Bridging documents between SCM and Chevron, Shell, LNG fleets.</li>
+                                <li class="flex gap-2"><span style="color: var(--accent);">—</span> Led a team of 67 HSE
+                                    personnel across LNG, Shell & Chevron repair clusters.</li>
+                                <li class="flex gap-2"><span style="color: var(--accent);">—</span> Conducted job site
+                                    safety and environmental audits with corrective action tracking.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl"
+                            style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                            <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--accent);">
+                                January 2013 — May 2016</div>
+                            <h4 class="font-serif text-xl font-medium">Jurong Shipyard Pte Ltd.</h4>
+                            <div class="text-sm mb-2" style="color: var(--fg-dim);">Singapore</div>
+                            <div class="font-serif text-lg mb-3">Project Manager</div>
+                            <ul class="space-y-1.5 text-xs" style="color: var(--fg-dim);">
+                                <li class="flex gap-2"><span style="color: var(--accent);">—</span> Delivered multiple
+                                    marine and offshore projects ensuring safety, quality, and cost efficiency.</li>
+                                <li class="flex gap-2"><span style="color: var(--accent);">—</span> Acted as key
+                                    interface between clients, classification societies, and internal teams.</li>
+                                <li class="flex gap-2"><span style="color: var(--accent);">—</span> Ensured compliance
+                                    with international maritime standards across project lifecycle.</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl"
+                            style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                            <div class="text-[10px] uppercase tracking-widest mb-2" style="color: var(--accent);">
+                                October 2011 — December 2012</div>
+                            <h4 class="font-serif text-xl font-medium">TATA Motors Ltd.</h4>
+                            <div class="text-sm mb-2" style="color: var(--fg-dim);">Bangladesh</div>
+                            <div class="font-serif text-lg mb-3">Project Engineer</div>
+                            <ul class="space-y-1.5 text-xs" style="color: var(--fg-dim);">
+                                <li class="flex gap-2"><span style="color: var(--accent);">—</span> Coordinated
+                                    end-to-end engineering for commercial vehicle projects.</li>
+                                <li class="flex gap-2"><span style="color: var(--accent);">—</span> Supported project
+                                    execution planning, technical evaluations, and engineering improvements.</li>
+                                <li class="flex gap-2"><span style="color: var(--accent);">—</span> Monitored milestones
+                                    and contributed to continuous process optimisation.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education & Certifications -->
+                <div class="p-8 lg:p-14 border-b" style="border-color: var(--line);">
+                    <div class="grid lg:grid-cols-12 gap-10">
+                        <div class="lg:col-span-6">
+                            <div class="flex items-center gap-4 mb-10">
+                                <span class="font-serif text-3xl italic" style="color: var(--accent);">II.</span>
+                                <h3 class="font-serif text-3xl lg:text-4xl font-light">Education</h3>
+                            </div>
+                            <div class="space-y-6">
+                                <div class="pb-6 border-b" style="border-color: var(--line);">
+                                    <div class="flex items-baseline justify-between mb-1 gap-4">
+                                        <div class="font-serif text-xl font-medium">MBA</div>
+                                        <div class="text-[10px] uppercase tracking-wider" style="color: var(--accent);">
+                                            2018</div>
+                                    </div>
+                                    <div class="text-sm mb-1" style="color: var(--fg-dim);">Anglia Ruskin University,
+                                        United Kingdom</div>
+                                    <div class="text-xs" style="color: var(--muted);">First Class Merit</div>
+                                </div>
+                                <div class="pb-6 border-b" style="border-color: var(--line);">
+                                    <div class="flex items-baseline justify-between mb-1 gap-4">
+                                        <div class="font-serif text-xl font-medium">BSc in Mechanical Engineering</div>
+                                        <div class="text-[10px] uppercase tracking-wider" style="color: var(--accent);">
+                                            2011</div>
+                                    </div>
+                                    <div class="text-sm mb-1" style="color: var(--fg-dim);">Islamic University of
+                                        Technology (IUT)</div>
+                                    <div class="text-xs" style="color: var(--muted);">First Class · CGPA 3.48 / 4.00
+                                    </div>
+                                </div>
+                                <div class="pb-6 border-b" style="border-color: var(--line);">
+                                    <div class="flex items-baseline justify-between mb-1 gap-4">
+                                        <div class="font-serif text-xl font-medium">H.S.C.</div>
+                                        <div class="text-[10px] uppercase tracking-wider" style="color: var(--accent);">
+                                            2004</div>
+                                    </div>
+                                    <div class="text-sm mb-1" style="color: var(--fg-dim);">N.S. Government College,
+                                        Natore</div>
+                                    <div class="text-xs" style="color: var(--muted);">GPA 5.00 / 5.00</div>
+                                </div>
+                                <div>
+                                    <div class="flex items-baseline justify-between mb-1 gap-4">
+                                        <div class="font-serif text-xl font-medium">S.S.C.</div>
+                                        <div class="text-[10px] uppercase tracking-wider" style="color: var(--accent);">
+                                            2002</div>
+                                    </div>
+                                    <div class="text-sm mb-1" style="color: var(--fg-dim);">Natore Government Boys' High
+                                        School</div>
+                                    <div class="text-xs" style="color: var(--muted);">GPA 5.00 / 5.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6 lg:border-l lg:pl-10" style="border-color: var(--line);">
+                            <div class="flex items-center gap-4 mb-10">
+                                <span class="font-serif text-3xl italic" style="color: var(--accent);">III.</span>
+                                <h3 class="font-serif text-3xl lg:text-4xl font-light">Certifications</h3>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <div class="p-4 rounded-lg"
+                                    style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-certificate mt-1" style="color: var(--accent);"></i>
+                                        <div>
+                                            <div class="text-sm font-medium">ISO Internal Auditor</div>
+                                            <div class="text-[11px]" style="color: var(--muted);">Sembcorp Marine</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-lg"
+                                    style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-fire mt-1" style="color: var(--accent);"></i>
+                                        <div>
+                                            <div class="text-sm font-medium">Hot Work Assessor</div>
+                                            <div class="text-[11px]" style="color: var(--muted);">NTUC Learning Hub,
+                                                Singapore</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-lg"
+                                    style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-building mt-1" style="color: var(--accent);"></i>
+                                        <div>
+                                            <div class="text-sm font-medium">Confined Space Assessor</div>
+                                            <div class="text-[11px]" style="color: var(--muted);">NTUC Learning Hub,
+                                                Singapore</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-lg"
+                                    style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-arrows-up-down mt-1" style="color: var(--accent);"></i>
+                                        <div>
+                                            <div class="text-sm font-medium">Work at Height Assessor & Supervisor</div>
+                                            <div class="text-[11px]" style="color: var(--muted);">NTUC Learning Hub,
+                                                Singapore</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-lg"
+                                    style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-hard-hat mt-1" style="color: var(--accent);"></i>
+                                        <div>
+                                            <div class="text-sm font-medium">Shipyard Safety Supervisor</div>
+                                            <div class="text-[11px]" style="color: var(--muted);">ASMI, Singapore</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-lg"
+                                    style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-heart-pulse mt-1" style="color: var(--accent);"></i>
+                                        <div>
+                                            <div class="text-sm font-medium">First Aider</div>
+                                            <div class="text-[11px]" style="color: var(--muted);">Singapore AC & CS Pte
+                                                Ltd</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-lg"
+                                    style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-chart-line mt-1" style="color: var(--accent);"></i>
+                                        <div>
+                                            <div class="text-sm font-medium">Risk Management Analyst</div>
+                                            <div class="text-[11px]" style="color: var(--muted);">SCM, Singapore</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-lg"
+                                    style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-truck-fast mt-1" style="color: var(--accent);"></i>
+                                        <div>
+                                            <div class="text-sm font-medium">Certified Supply Chain Manager (CSCM)</div>
+                                            <div class="text-[11px]" style="color: var(--muted);">ISCEA</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-lg"
+                                    style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-shield-halved mt-1" style="color: var(--accent);"></i>
+                                        <div>
+                                            <div class="text-sm font-medium">OH&S Management Systems</div>
+                                            <div class="text-[11px]" style="color: var(--muted);">TÜV SÜD ·
+                                                IN/13993/144286</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-4 rounded-lg"
+                                    style="background: rgba(232, 223, 202, 0.02); border: 1px solid var(--line);">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-leaf mt-1" style="color: var(--accent);"></i>
+                                        <div>
+                                            <div class="text-sm font-medium">Environmental Management ISO 14001:2015
+                                            </div>
+                                            <div class="text-[11px]" style="color: var(--muted);">TÜV SÜD ·
+                                                IN/16344/173996</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 p-5 rounded-lg"
+                                style="background: var(--accent-soft); border: 1px solid var(--accent);">
+                                <div class="flex items-start gap-3">
+                                    <i class="fas fa-graduation-cap mt-1" style="color: var(--accent);"></i>
+                                    <div>
+                                        <div class="text-sm font-semibold" style="color: var(--accent);">Executive
+                                            Training</div>
+                                        <div class="text-xs mt-1" style="color: var(--fg-dim);">Six Sigma Fundamentals ·
+                                            Leadership Development Program for Individual Contributors — Singapore
+                                            Management University (SMU)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download bar -->
+                <div class="p-8 lg:p-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-sm" style="color: var(--fg-dim);">
+                        <i class="fas fa-circle-info mr-2" style="color: var(--accent);"></i>
+                        Full CV available in printable format — last updated June 10.
+                    </div>
+                    <button onclick="window.print()"
+                        class="btn-primary px-6 py-3 rounded-full text-sm inline-flex items-center gap-2">
+                        <i class="fas fa-download text-xs"></i> Download PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-32 relative overflow-hidden">
+        <div class="hero-mesh opacity-40"></div>
+        <div class="relative z-10 max-w-5xl mx-auto px-6 lg:px-10 text-center">
+            <div class="reveal">
+                <div class="section-tag justify-center mb-8">
+                    <span>05 — Let's Connect</span>
+                </div>
+                <h2 class="font-serif text-5xl lg:text-7xl font-light leading-[1.05] mb-8">
+                    Better thinking starts with<br><em style="color: var(--accent);">a conversation.</em>
+                </h2>
+                <p class="text-lg max-w-2xl mx-auto mb-12" style="color: var(--fg-dim);">
+                    Whether you want to discuss strategic leadership, explore a speaking engagement, or share a
+                    perspective — I would be glad to hear from you.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-4 mb-16">
+                    <a href="mailto:tanviranjum071423@yahoo.com"
+                        class="btn-primary px-7 py-3.5 rounded-full text-sm inline-flex items-center gap-2">
+                        <i class="fas fa-envelope text-xs"></i> Write an Email
+                    </a>
+                    <a href="tel:+8801316449437"
+                        class="btn-ghost px-7 py-3.5 rounded-full text-sm inline-flex items-center gap-2">
+                        <i class="fas fa-phone text-xs"></i> +880 1316 449437
+                    </a>
+                </div>
+                <div class="flex items-center justify-center gap-6 text-sm">
+                    <a href="https://www.linkedin.com/in/tanvir-anjum-27b5842a9/" target="_blank" rel="noopener"
+                        class="nav-link" style="color: var(--fg-dim);"><i class="fab fa-linkedin-in mr-2"></i>
+                        LinkedIn</a>
+                    <span style="color: var(--muted);">·</span>
+                    <a href="#" class="nav-link" style="color: var(--fg-dim);"><i class="fas fa-globe mr-2"></i> Walton
+                        Hi-Tech</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t" style="border-color: var(--line);">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div>
+                        <div class="font-serif text-base font-medium leading-none">Tanvir Anjum</div>
+                        <div class="text-[10px] uppercase tracking-widest mt-1" style="color: var(--muted);">© 2024 —
+                            All rights reserved</div>
+                    </div>
+                </div>
+                <div class="text-[10px] uppercase tracking-widest" style="color: var(--muted);">Dhaka · Bangladesh</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn?.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            icon.className = mobileMenu.classList.contains('hidden') ? 'fas fa-bars' : 'fas fa-xmark';
+        });
+        mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.querySelector('i').className = 'fas fa-bars';
+        }));
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+        reveals.forEach(el => observer.observe(el));
+
+        // Animated counters with easing
+        const counters = document.querySelectorAll('[data-count]');
+        const counterObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.count, 10);
+                    const suffix = el.dataset.suffix || '';
+                    const duration = 1800;
+                    const startTime = performance.now();
+                    const tick = (now) => {
+                        const progress = Math.min((now - startTime) / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.floor(eased * target);
+                        el.textContent = current + suffix;
+                        if (progress < 1) {
+                            requestAnimationFrame(tick);
+                        } else {
+                            el.textContent = target + suffix;
+                        }
+                    };
+                    requestAnimationFrame(tick);
+                    counterObs.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => counterObs.observe(c));
+
+        // Subtle parallax on hero mesh
+        const hero = document.querySelector('#top');
+        const heroMesh = hero?.querySelector('.hero-mesh');
+        hero?.addEventListener('mousemove', (e) => {
+            if (!heroMesh) return;
+            const rect = hero.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width - 0.5) * 30;
+            const y = ((e.clientY - rect.top) / rect.height - 0.5) * 30;
+            heroMesh.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        // Nav background opacity on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(12, 11, 9, 0.92)';
+            } else {
+                nav.style.background = 'rgba(12, 11, 9, 0.75)';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

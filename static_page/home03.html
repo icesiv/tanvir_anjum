@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanvir Anjum — Steady Course, Deliberate Growth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --navy-deep: #0b1d2e;
+            --navy-mid: #12283e;
+            --chart-paper: #e9e3d0;
+            --chart-paper-dim: #dcd4bb;
+            --brass: #b6893f;
+            --brass-bright: #d9ab5c;
+            --teal: #3f6f6e;
+            --ink: #161a1d;
+            --off-white: #f2eee1;
+            --line: rgba(233, 227, 208, 0.18);
+            --line-dark: rgba(22, 26, 29, 0.14);
+            --max: 1080px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--navy-deep);
+            color: var(--off-white);
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            margin: 0 0 .4em;
+            letter-spacing: .01em;
+        }
+
+        .eyebrow {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--brass-bright);
+            display: flex;
+            align-items: center;
+            gap: .6em;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 26px;
+            height: 1px;
+            background: var(--brass-bright);
+            display: inline-block;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ---------- NAV ---------- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(11, 29, 46, 0.88);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 16px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-mark {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: .03em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-mark svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--off-white);
+            opacity: .72;
+            transition: opacity .2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--brass-bright);
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--off-white);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* ---------- HERO ---------- */
+        header.hero {
+            position: relative;
+            padding: 170px 0 120px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 12%, rgba(182, 137, 63, 0.14), transparent 45%),
+                linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+        }
+
+        .chart-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(var(--line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line) 1px, transparent 1px);
+            background-size: 56px 56px;
+            opacity: .35;
+            mask-image: linear-gradient(180deg, black, transparent 85%);
+        }
+
+        .hero-inner {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.3fr .9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 5.4vw, 4rem);
+            line-height: 1.04;
+            margin-bottom: .5em;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--brass-bright);
+        }
+
+        .hero-sub {
+            max-width: 46ch;
+            color: var(--chart-paper);
+            opacity: .85;
+            font-size: 1.05rem;
+            margin-bottom: 2em;
+        }
+
+        .hero-coords {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .78rem;
+            letter-spacing: .06em;
+            color: var(--brass-bright);
+            opacity: .85;
+            margin-bottom: 2.4em;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .75rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 14px 26px;
+            border-radius: 2px;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform .2s ease, background .2s ease;
+        }
+
+        .btn-primary {
+            background: var(--brass);
+            color: var(--navy-deep);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: var(--brass-bright);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            border: 1px solid var(--line);
+            color: var(--off-white);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--brass-bright);
+            color: var(--brass-bright);
+            transform: translateY(-2px);
+        }
+
+        .compass-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .compass {
+            width: min(320px, 80%);
+            animation: spin 90s linear infinite;
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            .compass {
+                animation: none;
+            }
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ---------- SECTION SCAFFOLD ---------- */
+        section {
+            padding: 110px 0;
+        }
+
+        .section-dark {
+            background: var(--navy-deep);
+        }
+
+        .section-paper {
+            background: var(--chart-paper);
+            color: var(--ink);
+        }
+
+        .section-head {
+            max-width: 640px;
+            margin-bottom: 60px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+        }
+
+        .section-paper .eyebrow {
+            color: var(--teal);
+        }
+
+        .section-paper .eyebrow::before {
+            background: var(--teal);
+        }
+
+        /* ---------- ABOUT ---------- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .portrait-frame {
+            border: 1px solid var(--line);
+            padding: 14px;
+            position: relative;
+        }
+
+        .portrait-frame::after {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(182, 137, 63, 0.35);
+            pointer-events: none;
+        }
+
+        .portrait-frame img {
+            filter: grayscale(15%) contrast(1.02);
+        }
+
+        .portrait-cap {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .7rem;
+            letter-spacing: .08em;
+            color: var(--brass-bright);
+            margin-top: 12px;
+            opacity: .8;
+        }
+
+        .about-copy p {
+            color: var(--chart-paper);
+            opacity: .9;
+            margin-bottom: 1.2em;
+            font-size: 1.02rem;
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+            border-top: 1px solid var(--line);
+            padding-top: 32px;
+        }
+
+        .stat-num {
+            font-family: 'Fraunces', serif;
+            font-size: 2.2rem;
+            color: var(--brass-bright);
+        }
+
+        .stat-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            opacity: .75;
+        }
+
+        /* ---------- INSIGHTS ---------- */
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--line-dark);
+            border: 1px solid var(--line-dark);
+        }
+
+        .insight-card {
+            background: var(--chart-paper);
+            padding: 34px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .insight-card .tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .66rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--teal);
+        }
+
+        .insight-card h3 {
+            font-size: 1.22rem;
+            color: var(--ink);
+        }
+
+        .insight-card p {
+            font-size: .94rem;
+            color: var(--ink);
+            opacity: .82;
+            margin: 0;
+        }
+
+        .insight-card .mark {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .7rem;
+            color: var(--brass);
+            opacity: .65;
+        }
+
+        /* ---------- VOYAGE / RESUME ---------- */
+        .voyage {
+            position: relative;
+        }
+
+        .route-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .port {
+            border-left: 2px solid var(--brass);
+            padding: 4px 0 40px 26px;
+            position: relative;
+            margin-left: 6px;
+        }
+
+        .port:last-child {
+            padding-bottom: 4px;
+        }
+
+        .port::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--brass-bright);
+            box-shadow: 0 0 0 4px var(--navy-deep);
+        }
+
+        .port-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: baseline;
+            margin-bottom: 6px;
+        }
+
+        .port-role {
+            font-size: 1.28rem;
+        }
+
+        .port-dates {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .74rem;
+            color: var(--brass-bright);
+            letter-spacing: .05em;
+            white-space: nowrap;
+        }
+
+        .port-org {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .82rem;
+            color: var(--teal-bright, #7fb8b6);
+            opacity: .9;
+            margin-bottom: 10px;
+        }
+
+        details.kra {
+            margin-top: 6px;
+        }
+
+        details.kra summary {
+            cursor: pointer;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .72rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--off-white);
+            opacity: .7;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        details.kra summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.kra summary::before {
+            content: "+";
+            color: var(--brass-bright);
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        details.kra[open] summary::before {
+            content: "–";
+        }
+
+        details.kra ul {
+            margin: 14px 0 0;
+            padding-left: 20px;
+            color: var(--chart-paper);
+            opacity: .88;
+            font-size: .92rem;
+        }
+
+        details.kra ul li {
+            margin-bottom: 8px;
+        }
+
+        /* ---------- CREDENTIALS ---------- */
+        .cred-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+        }
+
+        .cred-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .cred-list li {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line-dark);
+            font-size: .95rem;
+            display: flex;
+            gap: 12px;
+        }
+
+        .cred-list li::before {
+            content: "⚓";
+            font-size: .75rem;
+            color: var(--teal);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .edu-item {
+            margin-bottom: 26px;
+        }
+
+        .edu-item h4 {
+            font-size: 1.05rem;
+            margin-bottom: 2px;
+        }
+
+        .edu-meta {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .76rem;
+            color: var(--teal);
+        }
+
+        /* ---------- CONTACT / FOOTER ---------- */
+        footer {
+            background: var(--navy-deep);
+            padding: 90px 0 40px;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            margin-bottom: .3em;
+        }
+
+        footer p {
+            color: var(--chart-paper);
+            opacity: .8;
+            max-width: 46ch;
+            margin: 0 auto 2em;
+        }
+
+        .contact-line {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .86rem;
+            color: var(--brass-bright);
+            display: flex;
+            justify-content: center;
+            gap: 26px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .contact-line a {
+            text-decoration: none;
+        }
+
+        .contact-line a:hover {
+            color: var(--off-white);
+        }
+
+        .foot-fine {
+            border-top: 1px solid var(--line);
+            padding-top: 26px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: .68rem;
+            letter-spacing: .06em;
+            color: var(--chart-paper);
+            opacity: .5;
+        }
+
+        @media (max-width:860px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .compass-wrap {
+                order: -1;
+                margin-bottom: 20px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .insight-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cred-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-row {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 14px;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--navy-mid);
+                flex-direction: column;
+                padding: 20px 28px;
+                display: none;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <div class="nav-mark">
+                <svg viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="18" stroke="#d9ab5c" stroke-width="1.4" />
+                    <path d="M20 6 L23 20 L20 34 L17 20 Z" fill="#d9ab5c" />
+                </svg>
+                Tanvir Anjum
+            </div>
+            <button class="nav-toggle" aria-label="Toggle menu"
+                onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+            <ul class="nav-links" id="navlinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#insights">Insights</a></li>
+                <li><a href="#voyage">Career</a></li>
+                <li><a href="#credentials">Credentials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="chart-grid"></div>
+        <div class="wrap hero-inner">
+            <div>
+                <div class="eyebrow">Leadership · Growth · Strategy</div>
+                <h1 class="hero-title">Steady hands read <em>the chart</em><br>before they read the storm.</h1>
+                <p class="hero-sub">I'm Tanvir Anjum — a strategist and operator who spent a decade on dry docks and
+                    shipyard floors before moving into the boardroom. I write about the kind of leadership, discipline,
+                    and lifelong learning that hold up under real pressure.</p>
+                <div class="hero-coords">23°48′N, 90°25′E · DHAKA, BANGLADESH · CURRENT HEADING: SR. EXECUTIVE DIRECTOR,
+                    WALTON HI-TECH INDUSTRIES PLC</div>
+                <div class="btn-row">
+                    <a href="#insights" class="btn btn-primary">Read the Insights</a>
+                    <a href="#voyage" class="btn btn-ghost">View the Voyage (Résumé)</a>
+                </div>
+            </div>
+            <div class="compass-wrap">
+                <svg class="compass" viewBox="0 0 300 300" fill="none">
+                    <circle cx="150" cy="150" r="140" stroke="#b6893f" stroke-width="1" />
+                    <circle cx="150" cy="150" r="112" stroke="#e9e3d0" stroke-opacity="0.25" stroke-width="1" />
+                    <g stroke="#e9e3d0" stroke-opacity="0.35">
+                        <line x1="150" y1="10" x2="150" y2="30" />
+                        <line x1="150" y1="270" x2="150" y2="290" />
+                        <line x1="10" y1="150" x2="30" y2="150" />
+                        <line x1="270" y1="150" x2="290" y2="150" />
+                    </g>
+                    <path d="M150 40 L165 150 L150 260 L135 150 Z" fill="#d9ab5c" opacity="0.9" />
+                    <path d="M40 150 L150 165 L260 150 L150 135 Z" fill="#e9e3d0" opacity="0.5" />
+                    <circle cx="150" cy="150" r="6" fill="#0b1d2e" stroke="#d9ab5c" stroke-width="2" />
+                    <text x="150" y="26" fill="#e9e3d0" font-family="IBM Plex Mono" font-size="11"
+                        text-anchor="middle">N</text>
+                    <text x="150" y="282" fill="#e9e3d0" font-family="IBM Plex Mono" font-size="11"
+                        text-anchor="middle">S</text>
+                    <text x="20" y="154" fill="#e9e3d0" font-family="IBM Plex Mono" font-size="11"
+                        text-anchor="middle">W</text>
+                    <text x="280" y="154" fill="#e9e3d0" font-family="IBM Plex Mono" font-size="11"
+                        text-anchor="middle">E</text>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section class="section-dark" id="about">
+        <div class="wrap about-grid">
+            <div>
+                <div class="portrait-frame">
+                    <img src="https://raw.githubusercontent.com/anthropics/anthropic-cookbook/main/images/blank.png"
+                        alt="" style="display:none;">
+                    <div
+                        style="width:100%;aspect-ratio:3/4;background:linear-gradient(160deg,#1a3652,#0b1d2e);display:flex;align-items:center;justify-content:center;">
+                        <svg width="60%" viewBox="0 0 100 100" fill="none">
+                            <circle cx="50" cy="36" r="18" stroke="#b6893f" stroke-width="1.6" />
+                            <path d="M18 92 C18 68 34 58 50 58 C66 58 82 68 82 92" stroke="#b6893f"
+                                stroke-width="1.6" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="portrait-cap">TANVIR ANJUM — SR. EXECUTIVE DIRECTOR<br>EST. VOYAGE 2011</div>
+            </div>
+            <div>
+                <div class="eyebrow">Log Entry 01 · About</div>
+                <h2>From engine rooms to executive rooms.</h2>
+                <div class="about-copy">
+                    <p>My working life began on the floor of a commercial vehicle plant and moved, within a few years,
+                        to the dry docks of Singapore and the UK — coordinating repairs on more than 150 vessels, from
+                        LNG carriers to cruise ships, often under the kind of deadline and safety pressure that leaves
+                        no room for guesswork. That environment taught me the discipline I still lead with today: plan
+                        hard, communicate constantly, and never let ego outrank the checklist.</p>
+                    <p>Since 2020 I've carried that discipline into Walton Hi-Tech Industries PLC, one of Bangladesh's
+                        largest manufacturers, serving as the strategic bridge between the Managing Director's office
+                        and the business — building EHS functions from scratch, launching leadership pipelines, and
+                        helping grow a business line from BDT 100 crore to over BDT 600 crore.</p>
+                    <p>I hold an MBA from Anglia Ruskin University and a BSc in Mechanical Engineering from the Islamic
+                        University of Technology, and I'm certified across ISO management systems, risk analysis, and
+                        workplace safety. But the credential I return to most often is simpler: more than eight years of
+                        learning, in public, what it actually takes to lead people through complexity — at home and
+                        abroad.</p>
+                </div>
+                <div class="stat-row">
+                    <div>
+                        <div class="stat-num">8+</div>
+                        <div class="stat-label">Years in Leadership</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">150+</div>
+                        <div class="stat-label">Projects Delivered</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">6×</div>
+                        <div class="stat-label">Revenue Growth Led</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="section-paper" id="insights">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="eyebrow">Field Notes</div>
+                <h2>Practical insight, tested under real conditions</h2>
+                <p style="margin-top:14px;opacity:.85;">Short, working ideas on leadership, growth, business,
+                    productivity, and lifelong learning — drawn from the shipyard, the boardroom, and everywhere in
+                    between.</p>
+            </div>
+        </div>
+        <div class="wrap" style="padding:0;">
+            <div class="insight-grid">
+
+                <article class="insight-card">
+                    <span class="tag">Leadership</span>
+                    <h3>Command is quieter than it looks</h3>
+                    <p>On a dry dock, the loudest person in the meeting is rarely the one keeping the ship safe. The
+                        best leaders I've worked under earned trust before they needed to spend it — through
+                        preparation, not volume. Situational leadership isn't a style you switch on for a crisis; it's a
+                        habit of reading the room correctly every single day, so that when the real storm arrives,
+                        people already know you'll tell them the truth.</p>
+                    <div class="mark">01 / DRY DOCK, SINGAPORE</div>
+                </article>
+
+                <article class="insight-card">
+                    <span class="tag">Personal Growth</span>
+                    <h3>Let your title lag behind your skill</h3>
+                    <p>I moved from project engineer to safety assessor to project manager to corporate strategist —
+                        each step required me to be quietly over-qualified for the next one before I got it. Growth
+                        compounds fastest when you keep taking on the harder job before your business card says you're
+                        ready. The MBA came after a decade of decisions, not before — proof followed practice, not the
+                        other way around.</p>
+                    <div class="mark">02 / CAREER TRANSITIONS</div>
+                </article>
+
+                <article class="insight-card">
+                    <span class="tag">Business</span>
+                    <h3>Growth needs a governance spine</h3>
+                    <p>Helping scale a business line from BDT 100 crore to over 600 crore taught me that rapid growth
+                        without structure just moves the risk downstream. Every expansion phase I've been part of
+                        succeeded because we paired ambition with unglamorous work — KPI frameworks, market
+                        intelligence, and clear escalation paths — built at the same speed as the sales targets, not
+                        bolted on afterward.</p>
+                    <div class="mark">03 / CORPORATE STRATEGY</div>
+                </article>
+
+                <article class="insight-card">
+                    <span class="tag">Productivity</span>
+                    <h3>The daily meeting that actually works</h3>
+                    <p>We ran a short daily coordination meeting on every vessel to line up hot works, incompatible
+                        jobs, and safety risks before they collided. It sounds basic. It is basic. Most productivity
+                        problems in large organizations aren't solved by new tools — they're solved by one disciplined,
+                        well-run daily sync where the right people say the true state of things out loud.</p>
+                    <div class="mark">04 / VSCC MEETINGS</div>
+                </article>
+
+                <article class="insight-card">
+                    <span class="tag">Lifelong Learning</span>
+                    <h3>Certify the boring things too</h3>
+                    <p>Alongside an MBA, I hold certifications in confined space assessment, hot work, risk analysis,
+                        and ISO management systems — none of them glamorous, all of them load-bearing. Lifelong learning
+                        isn't only the next big degree; it's staying willing to sit in a room and be a beginner again,
+                        on a subject that quietly keeps other people safe or your business compliant.</p>
+                    <div class="mark">05 / CONTINUOUS CERTIFICATION</div>
+                </article>
+
+                <article class="insight-card">
+                    <span class="tag">Leadership</span>
+                    <h3>Build the pipeline before you need it</h3>
+                    <p>Launching a Management Trainee Officer programme and the Walton Quality Maestros initiative
+                        taught me that talent pipelines are a leadership decision, not an HR project. If you only start
+                        developing your next generation of leaders once you're short-staffed, you've already lost a
+                        year. Build the bench while the team is strong — that's when it's cheapest and least urgent,
+                        which is exactly why it gets skipped.</p>
+                    <div class="mark">06 / TALENT PROGRAMMES</div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- VOYAGE / RESUME -->
+    <section class="section-dark voyage" id="voyage">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="eyebrow">Ship's Log</div>
+                <h2>The Voyage — Career Record</h2>
+                <p style="margin-top:14px;color:var(--chart-paper);opacity:.85;">Fifteen years, six ports of call, one
+                    consistent course: safety, structure, and growth. Expand any entry for the full key result areas.
+                </p>
+            </div>
+
+            <svg class="route-svg" viewBox="0 0 1000 60" preserveAspectRatio="none">
+                <line x1="10" y1="30" x2="990" y2="30" stroke="#b6893f" stroke-width="1" stroke-dasharray="2 6" />
+                <circle cx="30" cy="30" r="5" fill="#0b1d2e" stroke="#d9ab5c" stroke-width="2" />
+                <circle cx="200" cy="30" r="5" fill="#0b1d2e" stroke="#d9ab5c" stroke-width="2" />
+                <circle cx="370" cy="30" r="5" fill="#0b1d2e" stroke="#d9ab5c" stroke-width="2" />
+                <circle cx="540" cy="30" r="5" fill="#0b1d2e" stroke="#d9ab5c" stroke-width="2" />
+                <circle cx="700" cy="30" r="5" fill="#0b1d2e" stroke="#d9ab5c" stroke-width="2" />
+                <path d="M960 20 L985 30 L960 40 Z" fill="#d9ab5c" />
+            </svg>
+
+            <div style="margin-top:40px;">
+
+                <div class="port">
+                    <div class="port-head">
+                        <h3 class="port-role">Senior Executive Director</h3>
+                        <span class="port-dates">OCT 2020 — PRESENT</span>
+                    </div>
+                    <div class="port-org">WALTON HI-TECH INDUSTRIES PLC · DHAKA</div>
+                    <details class="kra">
+                        <summary>Business Coordinator to the Managing Director (Oct 2023 – Present)</summary>
+                        <ul>
+                            <li>Serve as strategic liaison between the Managing Director and business units, aligning
+                                corporate objectives with execution plans.</li>
+                            <li>Drive enterprise-wide business planning, performance management, and profitability
+                                initiatives.</li>
+                            <li>Lead formulation and monitoring of annual, quarterly, and monthly KPIs and performance
+                                frameworks.</li>
+                            <li>Oversee sales, collection, and market expansion strategy, ensuring timely corrective
+                                action.</li>
+                            <li>Coordinate cross-functional initiatives across sales, finance, operations, and
+                                marketing.</li>
+                            <li>Present business intelligence, risks, and opportunities directly to senior leadership.
+                            </li>
+                        </ul>
+                    </details>
+                    <details class="kra">
+                        <summary>Business Coordinator, Corporate Sales &amp; Development (Dec 2021 – Sep 2023)</summary>
+                        <ul>
+                            <li>Partnered on growth strategy that scaled the business from BDT 100 crore to over BDT 600
+                                crore.</li>
+                            <li>Led annual, quarterly, and monthly sales target setting and market penetration planning.
+                            </li>
+                            <li>Identified high-potential corporate and institutional business opportunities.</li>
+                            <li>Built performance-monitoring frameworks and business intelligence reporting for growth,
+                                share, and profitability.</li>
+                            <li>Strengthened relationships with key corporate clients, government bodies, and strategic
+                                partners.</li>
+                        </ul>
+                    </details>
+                    <details class="kra">
+                        <summary>Management Committee Secretary (Oct 2020 – Dec 2021)</summary>
+                        <ul>
+                            <li>Created "Better Bangladesh Tomorrow," Walton's sustainability initiative under the UN
+                                SDG framework, as Project Director.</li>
+                            <li>Established the Environmental Health &amp; Safety (EHS) Department across corporate and
+                                manufacturing operations.</li>
+                            <li>Designed the Walton Quality Maestros (WQM) programme to recruit and develop QC
+                                professionals.</li>
+                            <li>Launched the Management Trainee Officer (MTO) programme to build a sustainable
+                                leadership pipeline.</li>
+                            <li>Co-designed the CEO Excellence Award Programme to drive performance and recognition
+                                culture.</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="port">
+                    <div class="port-head">
+                        <h3 class="port-role">Senior Project Manager &amp; Team Lead (HSE)</h3>
+                        <span class="port-dates">MAY 2018 — SEP 2020</span>
+                    </div>
+                    <div class="port-org">SEMBCORP MARINE · UNITED KINGDOM</div>
+                    <details class="kra">
+                        <summary>Key responsibilities</summary>
+                        <ul>
+                            <li>Coordinated and controlled dry dock activities and repairs across 150+ projects to
+                                specification.</li>
+                            <li>Prepared schedules, budgets, safety and utilities plans, and risk assessments on vessel
+                                arrival.</li>
+                            <li>Led daily VSCC meetings to coordinate hot works and incompatible jobs, protecting
+                                personnel and property.</li>
+                            <li>Implemented retrofit systems mandated by IMO, MARPOL, SOLAS &amp; IACS — including BWTS,
+                                EGCS/Scrubber, and Air Lubrication Systems.</li>
+                            <li>Managed owners, class societies, vendors, contractors, and engineers across the full
+                                project lifecycle.</li>
+                            <li>Delivered projects spanning oil/chemical tankers, LNG/LPG carriers, bulk and container
+                                carriers, cruise ships, and a diving support vessel conversion.</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="port">
+                    <div class="port-head">
+                        <h3 class="port-role">Corporate EHS Manager</h3>
+                        <span class="port-dates">OCT 2017 — MAY 2018</span>
+                    </div>
+                    <div class="port-org">NAVANA LPG · BANGLADESH</div>
+                    <details class="kra">
+                        <summary>Key responsibilities</summary>
+                        <ul>
+                            <li>Held total EHS management responsibility for the LPG business.</li>
+                            <li>Developed the EHS Management Plan, EHS Policy, and Safe Work &amp; Risk Assessment
+                                procedures.</li>
+                            <li>Conducted internal audits in preparation for ISO certification.</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="port">
+                    <div class="port-head">
+                        <h3 class="port-role">Project Manager (HSE)</h3>
+                        <span class="port-dates">MAY 2016 — SEP 2017</span>
+                    </div>
+                    <div class="port-org">SEMBCORP MARINE · SINGAPORE</div>
+                    <details class="kra">
+                        <summary>Key responsibilities</summary>
+                        <ul>
+                            <li>Developed Sembcorp Marine's first HSE bridging documents between SCM and Chevron, Shell,
+                                and LNG fleet partners.</li>
+                            <li>Led a 67-person HSE team across the LNG, Shell, and Chevron repair cluster.</li>
+                            <li>Conducted job-site safety and environmental audits, documenting compliance and
+                                corrective actions.</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="port">
+                    <div class="port-head">
+                        <h3 class="port-role">Project Manager</h3>
+                        <span class="port-dates">JAN 2013 — MAY 2016</span>
+                    </div>
+                    <div class="port-org">JURONG SHIPYARD PTE LTD · SINGAPORE</div>
+                    <details class="kra">
+                        <summary>Key responsibilities</summary>
+                        <ul>
+                            <li>Delivered multiple marine and offshore projects on safety, quality, and cost targets.
+                            </li>
+                            <li>Served as key interface between clients, classification societies, and internal teams to
+                                ensure compliance with international maritime standards.</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="port">
+                    <div class="port-head">
+                        <h3 class="port-role">Project Engineer</h3>
+                        <span class="port-dates">OCT 2011 — DEC 2012</span>
+                    </div>
+                    <div class="port-org">TATA MOTORS LTD. · BANGLADESH</div>
+                    <details class="kra">
+                        <summary>Key responsibilities</summary>
+                        <ul>
+                            <li>Coordinated end-to-end engineering activities for commercial vehicle projects across
+                                production, quality, and service functions.</li>
+                            <li>Supported technical evaluation and implementation of engineering improvements to enhance
+                                operational efficiency.</li>
+                            <li>Monitored project milestones and contributed to continuous process optimization in
+                                manufacturing operations.</li>
+                        </ul>
+                    </details>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section class="section-paper" id="credentials">
+        <div class="wrap">
+            <div class="section-head">
+                <div class="eyebrow">Instruments &amp; Charts</div>
+                <h2>Education &amp; Certifications</h2>
+            </div>
+            <div class="cred-grid">
+                <div>
+                    <h3 style="margin-bottom:24px;font-size:1.15rem;color:var(--ink);">Education</h3>
+                    <div class="edu-item">
+                        <h4>MBA</h4>
+                        <div class="edu-meta">Anglia Ruskin University, United Kingdom · 2018 · First Class Merit</div>
+                    </div>
+                    <div class="edu-item">
+                        <h4>BSc, Mechanical Engineering</h4>
+                        <div class="edu-meta">Islamic University of Technology (IUT) · 2011 · First Class, CGPA 3.48/4
+                        </div>
+                    </div>
+                    <div class="edu-item">
+                        <h4>Higher Secondary Certificate</h4>
+                        <div class="edu-meta">N.S. Govt. College, Natore · 2004 · GPA 5.00/5</div>
+                    </div>
+                    <div class="edu-item">
+                        <h4>Secondary School Certificate</h4>
+                        <div class="edu-meta">Natore Govt. Boys' High School · 2002 · GPA 5.00/5</div>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin-bottom:24px;font-size:1.15rem;color:var(--ink);">Professional Certifications</h3>
+                    <ul class="cred-list">
+                        <li>Certified ISO Internal Auditor — Sembcorp Marine</li>
+                        <li>Certified Hot Work Assessor — NTUC Learning Hub, Singapore</li>
+                        <li>Certified Confined Space &amp; Work-at-Height Assessor — NTUC Learning Hub, Singapore</li>
+                        <li>Shipyard Safety Supervisor — ASMI, Singapore</li>
+                        <li>First Aider — Singapore AC &amp; CS Pte Ltd</li>
+                        <li>Certified Work-at-Height Supervisor — NTUC Learning Hub, Singapore</li>
+                        <li>Certified Risk Management Analyst — Sembcorp Marine, Singapore</li>
+                        <li>Certified Supply Chain Manager (CSCM) — ISCEA</li>
+                        <li>Occupational Health &amp; Safety Management Systems — TÜV SÜD</li>
+                        <li>ISO 14001:2015 Environmental Management Systems — TÜV SÜD</li>
+                        <li>Six Sigma Fundamentals &amp; Leadership Development for Individual Contributors — Singapore
+                            Management University</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <footer id="contact">
+        <div class="wrap">
+            <div class="eyebrow" style="justify-content:center;">Drop Anchor</div>
+            <h2>Let's chart the next course together</h2>
+            <p>Open to conversations on leadership, corporate strategy, EHS &amp; project governance, and building
+                durable growth — in Bangladesh and beyond.</p>
+            <div class="contact-line">
+                <a href="mailto:tanviranjum071423@yahoo.com">tanviranjum071423@yahoo.com</a>
+                <a href="tel:+8801316449437">+880 1316 449437</a>
+                <span>Bashundara R/A, Dhaka</span>
+            </div>
+            <div class="foot-fine">© 2026 TANVIR ANJUM · LOG MAINTAINED WITH DISCIPLINE, NOT DECORATION</div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
