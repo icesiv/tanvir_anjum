@@ -5,7 +5,7 @@ export default function HeroSection() {
     <section id="top" className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
       <div className="hero-mesh"></div>
       <div className="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2">
-        <div className="vertical-text">Est. 2011 — Dhaka · Singapore · UK</div>
+        <div className="vertical-text">Organizational Leadership • Business Operation Management • Corporate Sales Management • Sustainability & Governance</div>
       </div>
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 w-full">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
